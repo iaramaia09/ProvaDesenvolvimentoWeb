@@ -1,0 +1,121 @@
+@baseUrl = http://localhost:8080
+
+### Listar categorias
+GET {{baseUrl}}/categorias
+
+### Cadastrar categoria válida
+POST {{baseUrl}}/categorias
+Content-Type: application/json
+
+{
+  "nome": "Equipamentos",
+  "descricao": "Problemas relacionados a computadores e periféricos"
+}
+
+### Cadastrar categoria inválida
+POST {{baseUrl}}/categorias
+Content-Type: application/json
+
+{
+  "nome": "",
+  "descricao": "Nome vazio"
+}
+
+### Cadastrar chamado válido
+POST {{baseUrl}}/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Computador não liga",
+  "descricao": "O computador do laboratório não apresenta sinal de energia",
+  "local": "Laboratório 3",
+  "prioridade": "ALTA",
+  "categoriaId": 1
+}
+
+### Cadastrar chamado com categoria inexistente
+POST {{baseUrl}}/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Problema elétrico",
+  "descricao": "Tomada sem funcionamento",
+  "local": "Laboratório 2",
+  "prioridade": "MEDIA",
+  "categoriaId": 999
+}
+
+### Cadastrar chamado com prioridade inválida
+POST {{baseUrl}}/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Problema elétrico",
+  "descricao": "Tomada sem funcionamento",
+  "local": "Laboratório 2",
+  "prioridade": "URGENTE",
+  "categoriaId": 1
+}
+
+### Cadastrar chamado com campos obrigatórios ausentes
+POST {{baseUrl}}/chamados
+Content-Type: application/json
+
+{
+  "descricao": "Dados incompletos",
+  "categoriaId": 1
+}
+
+### Listar chamados
+GET {{baseUrl}}/chamados
+
+### Buscar chamado existente
+GET {{baseUrl}}/chamados/1
+
+### Buscar chamado inexistente
+GET {{baseUrl}}/chamados/999
+
+### Atualizar chamado
+PUT {{baseUrl}}/chamados/1
+Content-Type: application/json
+
+{
+  "titulo": "Computador não liga",
+  "descricao": "Foi identificado um problema na fonte de alimentação",
+  "local": "Laboratório 3",
+  "prioridade": "ALTA",
+  "status": "EM_ATENDIMENTO",
+  "categoriaId": 1
+}
+
+### Atualizar chamado com status inválido
+PUT {{baseUrl}}/chamados/1
+Content-Type: application/json
+
+{
+  "titulo": "Computador não liga",
+  "descricao": "Status incorreto",
+  "local": "Laboratório 3",
+  "prioridade": "ALTA",
+  "status": "CANCELADO",
+  "categoriaId": 1
+}
+
+### Atualizar chamado com categoria inexistente
+PUT {{baseUrl}}/chamados/1
+Content-Type: application/json
+
+{
+  "titulo": "Computador não liga",
+  "descricao": "Categoria incorreta",
+  "local": "Laboratório 3",
+  "prioridade": "ALTA",
+  "status": "CONCLUIDO",
+  "categoriaId": 999
+}
+
+### Excluir chamado
+DELETE {{baseUrl}}/chamados/1
+
+### Excluir chamado inexistente
+DELETE {{baseUrl}}/chamados/999
